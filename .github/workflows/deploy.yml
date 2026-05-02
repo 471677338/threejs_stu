@@ -1,0 +1,25 @@
+name: Deploy 12-3d-text to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '12-3d-text/**'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./12-3d-text
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build
+      - uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./12-3d-text/dist
